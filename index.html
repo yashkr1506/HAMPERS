@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SurpriseNest Hampers — Customized Gift Hampers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ─── CSS VARIABLES ─────────────────────────────────── */
+  :root {
+    --cream:    #FFF8F0;
+    --blush:    #FFD6E0;
+    --rose:     #F7A8BE;
+    --dusty:    #E8A0BF;
+    --lavender: #D4B8E0;
+    --peach:    #FECDA6;
+    --mint:     #B8E0D2;
+    --gold:     #E8C97A;
+    --warm-white: #FFFDF9;
+    --text-dark:  #2D1B2E;
+    --text-mid:   #5A3E5C;
+    --text-soft:  #8B6B8D;
+    --card-bg:    rgba(255,255,255,0.82);
+    --shadow-soft: 0 8px 32px rgba(180,100,150,0.10);
+    --shadow-hover: 0 16px 48px rgba(180,100,150,0.18);
+    --radius: 22px;
+    --radius-sm: 12px;
+    --transition: 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+
+  /* ─── RESET & BASE ──────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+  ::selection { background: var(--blush); color: var(--text-dark); }
+
+  /* ─── SCROLLBAR ─────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 99px; }
+
+  /* ─── NAVBAR ────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,248,240,0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(247,168,190,0.2);
+    padding: 0 clamp(1.2rem, 5vw, 3rem);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(180,100,150,0.10); }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--dusty); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.88rem; font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--dusty); }
+  .nav-wa {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 99px;
+    font-weight: 600 !important;
+    font-size: 0.82rem !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .nav-wa:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(37,211,102,0.3); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
+  @media(max-width:768px){
+    .nav-links { display: none; flex-direction: column; gap: 0;
+      position: absolute; top: 68px; left: 0; right: 0;
+      background: rgba(255,248,240,0.97); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(247,168,190,0.2); padding: 1rem 0; }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 0.7rem 2rem; }
+    .hamburger { display: flex; }
+  }
+
+  /* ─── HERO ──────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 100px 2rem 4rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(255,214,224,0.55) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 85%, rgba(212,184,224,0.45) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 60% 30%, rgba(254,205,166,0.35) 0%, transparent 50%),
+      var(--cream);
+  }
+  /* Floating blobs */
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(48px);
+    pointer-events: none; opacity: 0.45;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+  .blob-1 { width: 360px; height: 360px; background: var(--blush); top: -80px; left: -80px; animation-delay: 0s; }
+  .blob-2 { width: 280px; height: 280px; background: var(--lavender); bottom: -60px; right: -60px; animation-delay: -3s; }
+  .blob-3 { width: 200px; height: 200px; background: var(--peach); top: 40%; left: 60%; animation-delay: -6s; }
+  @keyframes blobFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(20px,-25px) scale(1.05); }
+    66% { transform: translate(-15px,20px) scale(0.96); }
+  }
+  /* Confetti dots */
+  .dot { position: absolute; border-radius: 50%; pointer-events: none; animation: dotDrift linear infinite; }
+  @keyframes dotDrift {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 780px;
+    animation: heroFadeUp 0.9s 0.1s cubic-bezier(0.34,1.2,0.64,1) both;
+  }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(247,168,190,0.4);
+    border-radius: 99px; padding: 0.35rem 1rem;
+    font-size: 0.78rem; font-weight: 500; color: var(--text-mid);
+    margin-bottom: 1.6rem; letter-spacing: 0.06em; text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+  .hero-badge::before { content: '🎀'; font-size: 0.85rem; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--text-dark);
+    margin-bottom: 0.8rem;
+  }
+  .hero-title em { font-style: italic; color: var(--dusty); }
+  .hero-tag {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    color: var(--text-mid);
+    margin-bottom: 1.4rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-desc {
+    font-size: 1.02rem; color: var(--text-soft);
+    max-width: 520px; margin: 0 auto 2.6rem;
+    font-weight: 400;
+  }
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.85rem 2rem; border-radius: 99px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: var(--transition); letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    color: white;
+    box-shadow: 0 6px 20px rgba(232,160,191,0.45);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(232,160,191,0.55); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.75);
+    border: 1.5px solid rgba(247,168,190,0.5);
+    color: var(--text-mid);
+    backdrop-filter: blur(8px);
+  }
+  .btn-secondary:hover { background: white; transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+  .btn-wa {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.35);
+  }
+  .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,211,102,0.45); }
+  .hero-emojis {
+    margin-top: 3rem; display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap;
+  }
+  .hero-emojis span {
+    font-size: 2.2rem;
+    animation: emojiPop 3s ease-in-out infinite;
+    display: inline-block;
+  }
+  .hero-emojis span:nth-child(1) { animation-delay:0s; }
+  .hero-emojis span:nth-child(2) { animation-delay:0.4s; }
+  .hero-emojis span:nth-child(3) { animation-delay:0.8s; }
+  .hero-emojis span:nth-child(4) { animation-delay:1.2s; }
+  .hero-emojis span:nth-child(5) { animation-delay:1.6s; }
+  @keyframes emojiPop {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.15); }
+  }
+
+  /* ─── SECTION SCAFFOLDING ───────────────────────────── */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1.2rem,5vw,3rem); }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    font-size: 0.72rem; font-weight: 600; color: var(--dusty);
+    margin-bottom: 0.8rem;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; display: block; height: 1px; width: 28px;
+    background: var(--rose); opacity: 0.6;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    font-weight: 700; color: var(--text-dark);
+    line-height: 1.2; margin-bottom: 0.6rem;
+  }
+  .section-sub {
+    font-size: 0.97rem; color: var(--text-soft);
+    max-width: 520px; margin-bottom: 3rem;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* ─── HAMPERS SECTION ───────────────────────────────── */
+  #hampers { background: var(--warm-white); }
+  .hampers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem; max-width: 1100px; margin: 0 auto;
+  }
+  .hamper-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem 1.8rem;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(255,214,224,0.45);
+    transition: var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .hamper-card::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 160px; height: 160px; border-radius: 50%;
+    opacity: 0.12; transition: 0.4s;
+  }
+  .hamper-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+  .hamper-card:hover::before { opacity: 0.2; transform: scale(1.15); }
+  .card-bday::before  { background: var(--rose); }
+  .card-couple::before { background: var(--lavender); }
+  .card-student::before { background: var(--mint); }
+
+  .hamper-badge {
+    display: inline-block; border-radius: 99px;
+    padding: 0.28rem 0.85rem; font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem;
+  }
+  .badge-bday    { background: rgba(247,168,190,0.2); color: #C2547E; }
+  .badge-couple  { background: rgba(212,184,224,0.25); color: #7A52A0; }
+  .badge-student { background: rgba(184,224,210,0.25); color: #2E8B6A; }
+
+  .hamper-emoji { font-size: 2.8rem; margin-bottom: 0.6rem; display: block; }
+  .hamper-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 700; color: var(--text-dark);
+    margin-bottom: 0.25rem;
+  }
+  .hamper-target { font-size: 0.82rem; color: var(--text-soft); margin-bottom: 0.7rem; }
+  .hamper-price {
+    font-size: 1.35rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;
+  }
+  .price-old {
+    font-size: 0.95rem; font-weight: 500;
+    background: none; -webkit-text-fill-color: var(--text-soft);
+    color: var(--text-soft); text-decoration: line-through;
+    opacity: 0.65;
+  }
+  .price-tag-discount {
+    font-size: 0.7rem; font-weight: 700; padding: 0.18rem 0.55rem;
+    background: linear-gradient(135deg, #FF6B6B, #FF4757);
+    -webkit-text-fill-color: white; color: white;
+    border-radius: 99px; letter-spacing: 0.04em;
+  }
+  .price-note {
+    font-size: 0.74rem; color: var(--text-soft);
+    font-style: italic; margin-bottom: 1.2rem; margin-top: 0.2rem;
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .price-note::before { content: 'ℹ️'; font-style: normal; font-size: 0.7rem; }
+
+  .items-list { list-style: none; margin-bottom: 1.5rem; }
+  .items-list li {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    padding: 0.52rem 0;
+    border-bottom: 1px solid rgba(212,184,224,0.18);
+    font-size: 0.88rem; color: var(--text-mid); cursor: pointer;
+    transition: background 0.2s; border-radius: 6px; padding-left: 4px;
+  }
+  .items-list li:last-child { border-bottom: none; }
+  .items-list li:hover { background: rgba(247,168,190,0.06); padding-left: 8px; }
+  .items-list li.unchecked { opacity: 0.45; text-decoration: line-through; }
+
+  .custom-check {
+    width: 18px; height: 18px; min-width: 18px;
+    border-radius: 5px; border: 1.5px solid rgba(232,160,191,0.5);
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s; margin-top: 1px;
+    background: rgba(255,255,255,0.6);
+  }
+  .items-list li.checked .custom-check {
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    border-color: transparent;
+  }
+  .check-mark { font-size: 0.65rem; color: white; display: none; }
+  .items-list li.checked .check-mark { display: block; }
+
+  .modify-box {
+    background: linear-gradient(135deg, rgba(255,214,224,0.2), rgba(212,184,224,0.15));
+    border: 1px dashed rgba(232,160,191,0.4);
+    border-radius: var(--radius-sm); padding: 0.9rem 1rem; margin-top: 0.8rem;
+  }
+  .modify-box h4 {
+    font-size: 0.78rem; font-weight: 600; color: var(--dusty);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;
+  }
+  .modify-box ul { list-style: none; }
+  .modify-box ul li {
+    font-size: 0.82rem; color: var(--text-soft); padding: 0.18rem 0;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .modify-box ul li::before { content: '+'; color: var(--dusty); font-weight: 700; }
+
+  .card-footer-row {
+    display: flex; gap: 0.7rem; margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .price-estimate {
+    font-size: 0.82rem; font-weight: 600; color: var(--text-mid);
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(232,160,191,0.3);
+    border-radius: 99px; padding: 0.4rem 0.9rem;
+    flex: 1; text-align: center;
+  }
+  .btn-order {
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    color: white; font-size: 0.82rem; font-weight: 600;
+    border: none; border-radius: 99px; padding: 0.4rem 1rem;
+    cursor: pointer; transition: var(--transition);
+    flex: 1; text-align: center;
+  }
+  .btn-order:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(232,160,191,0.45); }
+
+  /* ─── PRICING ───────────────────────────────────────── */
+  #pricing {
+    background:
+      radial-gradient(ellipse 60% 50% at 0% 50%, rgba(255,214,224,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 50%, rgba(212,184,224,0.3) 0%, transparent 55%),
+      var(--cream);
+  }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.6rem; max-width: 900px; margin: 0 auto;
+  }
+  .price-card {
+    border-radius: var(--radius); padding: 2.2rem 1.8rem;
+    text-align: center; transition: var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .price-card:hover { transform: translateY(-6px); }
+  .price-card-mini {
+    background: rgba(184,224,210,0.18);
+    border: 1.5px solid rgba(184,224,210,0.45);
+    box-shadow: 0 6px 24px rgba(46,139,106,0.08);
+  }
+  .price-card-std {
+    background: linear-gradient(150deg, rgba(255,214,224,0.45), rgba(232,160,191,0.2));
+    border: 1.5px solid rgba(247,168,190,0.45);
+    box-shadow: 0 8px 32px rgba(247,168,190,0.18);
+    transform: scale(1.04);
+  }
+  .price-card-std:hover { transform: scale(1.04) translateY(-6px); }
+  .price-card-prem {
+    background: linear-gradient(150deg, rgba(212,184,224,0.35), rgba(232,201,122,0.15));
+    border: 1.5px solid rgba(212,184,224,0.5);
+    box-shadow: 0 6px 24px rgba(212,184,224,0.2);
+  }
+  .popular-tag {
+    position: absolute; top: 14px; right: -22px;
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    color: white; font-size: 0.65rem; font-weight: 700;
+    padding: 0.3rem 2.2rem; transform: rotate(38deg);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .price-emoji { font-size: 2.5rem; margin-bottom: 0.6rem; display: block; }
+  .price-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--text-dark);
+    margin-bottom: 0.6rem;
+  }
+  .price-range {
+    font-size: 2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 1rem;
+  }
+  .price-perks { list-style: none; text-align: left; }
+  .price-perks li {
+    font-size: 0.82rem; color: var(--text-soft); padding: 0.3rem 0;
+    display: flex; align-items: center; gap: 0.45rem;
+  }
+  .price-perks li::before { content: '✦'; color: var(--dusty); font-size: 0.65rem; }
+
+  /* ─── CUSTOMIZE FORM ────────────────────────────────── */
+  #customize {
+    background: var(--warm-white);
+  }
+  .form-wrapper {
+    max-width: 740px; margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: clamp(2rem,5vw,3.5rem);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(247,168,190,0.25);
+    backdrop-filter: blur(10px);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media(max-width:580px){ .form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-group label {
+    font-size: 0.78rem; font-weight: 600; color: var(--text-mid);
+    text-transform: uppercase; letter-spacing: 0.07em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; color: var(--text-dark);
+    background: rgba(255,255,255,0.75);
+    border: 1.5px solid rgba(212,184,224,0.35);
+    border-radius: var(--radius-sm); padding: 0.75rem 1rem;
+    outline: none; transition: 0.25s;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(90,62,92,0.35); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(232,160,191,0.7);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(232,160,191,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-group select { cursor: pointer; }
+  .btn-submit {
+    width: 100%; margin-top: 1.6rem;
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600; padding: 1rem;
+    border: none; border-radius: 99px; cursor: pointer;
+    transition: var(--transition); letter-spacing: 0.02em;
+    box-shadow: 0 6px 20px rgba(232,160,191,0.4);
+  }
+  .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(232,160,191,0.5); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ─── HIGHLIGHTS ────────────────────────────────────── */
+  #highlights {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,214,224,0.3) 0%, transparent 70%),
+      var(--cream);
+  }
+  .highlights-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.4rem; max-width: 1000px; margin: 0 auto;
+  }
+  .highlight-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+    border: 1px solid rgba(255,214,224,0.4);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    backdrop-filter: blur(8px);
+  }
+  .highlight-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-hover); }
+  .hi-icon {
+    font-size: 2.4rem; margin-bottom: 0.8rem; display: block;
+    animation: wiggle 4s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%,100%{ transform: rotate(-3deg); }
+    50%{ transform: rotate(3deg); }
+  }
+  .highlight-card:nth-child(2) .hi-icon { animation-delay: -0.8s; }
+  .highlight-card:nth-child(3) .hi-icon { animation-delay: -1.6s; }
+  .highlight-card:nth-child(4) .hi-icon { animation-delay: -2.4s; }
+  .highlight-card:nth-child(5) .hi-icon { animation-delay: -3.2s; }
+  .hi-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .hi-desc { font-size: 0.82rem; color: var(--text-soft); }
+
+  /* ─── GALLERY ───────────────────────────────────────── */
+  #gallery { background: var(--warm-white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.4rem; max-width: 1100px; margin: 0 auto;
+  }
+  .gallery-item {
+    border-radius: var(--radius); overflow: hidden;
+    aspect-ratio: 4/3; position: relative;
+    cursor: pointer; transition: var(--transition);
+    box-shadow: var(--shadow-soft);
+  }
+  .gallery-item:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-hover); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(45,27,46,0.35);
+    backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: 0.3s;
+    border-radius: var(--radius);
+  }
+  .gallery-overlay span { font-size: 0.82rem; font-weight: 600; color: white; letter-spacing: 0.05em; }
+  .gi-emoji { font-size: 3rem; }
+  .gi-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--text-dark); }
+  .gi-sub { font-size: 0.75rem; color: var(--text-soft); }
+
+  /* gallery color variants */
+  .gi-1 { background: linear-gradient(150deg, #FFE8F0, #FFD0E3); }
+  .gi-2 { background: linear-gradient(150deg, #E8D5F5, #D4B8E0); }
+  .gi-3 { background: linear-gradient(150deg, #FEE8C8, #FECDA6); }
+  .gi-4 { background: linear-gradient(150deg, #D0EDE4, #B8E0D2); }
+  .gi-5 { background: linear-gradient(150deg, #FFE0E8, #FFB3C6); }
+  .gi-6 { background: linear-gradient(150deg, #F0E8FF, #D4BDFF); }
+
+  /* ─── FOOTER ────────────────────────────────────────── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,248,240,0.85);
+    padding: 3rem clamp(1.2rem,5vw,3rem) 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem; color: white;
+    margin-bottom: 1.4rem; display: block;
+  }
+  .footer-logo span { color: var(--rose); }
+  .footer-links {
+    display: flex; gap: 2rem; justify-content: center;
+    list-style: none; flex-wrap: wrap; margin-bottom: 1.8rem;
+  }
+  .footer-links a {
+    text-decoration: none; color: rgba(255,248,240,0.6);
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--rose); }
+  .footer-socials { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.8rem; }
+  .social-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.1rem;
+    transition: var(--transition);
+  }
+  .social-ig {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+  }
+  .social-wa {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+  }
+  .social-btn:hover { transform: translateY(-3px) scale(1.1); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+  .footer-contact {
+    font-size: 0.88rem; color: rgba(255,248,240,0.5); margin-bottom: 0.5rem;
+  }
+  .footer-contact a { color: var(--rose); text-decoration: none; }
+  .footer-contact a:hover { text-decoration: underline; }
+  .footer-love {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.15rem; color: rgba(255,255,255,0.4); margin-top: 1.8rem;
+    padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ─── FLOATING WHATSAPP ─────────────────────────────── */
+  .float-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    transition: var(--transition);
+    animation: waPulse 3s ease-in-out infinite;
+  }
+  .float-wa:hover {
+    transform: scale(1.12) translateY(-4px);
+    box-shadow: 0 12px 36px rgba(37,211,102,0.55);
+  }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 6px 40px rgba(37,211,102,0.7), 0 0 0 10px rgba(37,211,102,0.08); }
+  }
+  .float-wa-tooltip {
+    position: absolute; right: 68px; top: 50%;
+    transform: translateY(-50%); white-space: nowrap;
+    background: var(--text-dark); color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 8px;
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .float-wa-tooltip::after {
+    content: ''; position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+    border: 5px solid transparent; border-left-color: var(--text-dark);
+  }
+  .float-wa:hover .float-wa-tooltip { opacity: 1; }
+
+  /* ─── SUCCESS TOAST ─────────────────────────────────── */
+  .toast {
+    position: fixed; top: 90px; left: 50%; transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, var(--dusty), var(--rose));
+    color: white; padding: 0.9rem 2rem; border-radius: 99px;
+    font-size: 0.9rem; font-weight: 600; z-index: 999;
+    opacity: 0; transition: 0.4s; pointer-events: none;
+    box-shadow: 0 8px 24px rgba(232,160,191,0.4);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ─── UTILITY ───────────────────────────────────────── */
+  .max-w { max-width: 1100px; margin: 0 auto; }
+  .divider {
+    text-align: center; margin: 0 auto 3rem;
+    display: flex; align-items: center; gap: 1rem; max-width: 300px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: rgba(232,160,191,0.3);
+  }
+  .divider span { font-size: 1rem; }
+
+  /* fade-in on scroll */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: 0.7s cubic-bezier(0.34,1.1,0.64,1); }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-delay-1 { transition-delay: 0.1s; }
+  .fade-in-delay-2 { transition-delay: 0.2s; }
+  .fade-in-delay-3 { transition-delay: 0.3s; }
+  .fade-in-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       NAVBAR                          -->
+<!-- ╚═══════════════════════════════════╝ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Surprise<span>Nest</span> 🎀</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hampers">Hampers</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#customize">Customize</a></li>
+    <li><a href="#highlights">Why Us</a></li>
+    <li><a href="https://wa.me/918766316875" target="_blank" class="nav-wa">🟢 WhatsApp</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       HERO                            -->
+<!-- ╚═══════════════════════════════════╝ -->
+<section class="hero" id="home">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div id="confettiContainer"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Handcrafted with love • Ghaziabad & beyond</div>
+    <h1 class="hero-title">
+      Gift something<br><em>truly special</em>
+    </h1>
+    <p class="hero-tag">✨ SurpriseNest Hampers ✨</p>
+    <p class="hero-desc">
+      Affordable Customized Gift Hampers for Every Special Moment.<br>
+      Choose a ready-made hamper or customize it according to your budget and occasion.
+    </p>
+    <div class="hero-btns">
+      <a href="#hampers" class="btn btn-primary">🎁 View Hampers</a>
+      <a href="#customize" class="btn btn-secondary">✏️ Customize Yours</a>
+      <a href="https://wa.me/918766316875" target="_blank" class="btn btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="hero-emojis">
+      <span>🎂</span><span>💝</span><span>🎀</span><span>🍫</span><span>💐</span>
+    </div>
+  </div>
+</section>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       HAMPERS                         -->
+<!-- ╚═══════════════════════════════════╝ -->
+<section id="hampers">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">Hampers for Every Occasion</h2>
+      <p class="section-sub">Tap items to add or remove them from your hamper. See live price updates below.</p>
+    </div>
+    <div class="divider"><span>🎀</span></div>
+
+    <div class="hampers-grid">
+
+      <!-- CARD 1: Birthday -->
+      <div class="hamper-card card-bday fade-in" data-min="249" data-max="349">
+        <div class="hamper-badge badge-bday">🎂 Birthday</div>
+        <span class="hamper-emoji">🎉</span>
+        <h3 class="hamper-title">Budget Birthday Hamper</h3>
+        <p class="hamper-target">For friends, classmates & students</p>
+        <div class="hamper-price">
+          <span class="price-old">₹249</span>₹229/-
+          <span class="price-tag-discount">SAVE ₹20</span>
+        </div>
+        <p class="price-note">Price may differ based on changes & add-ons</p>
+        <ul class="items-list" data-card="bday">
+          <li class="checked" data-price="20"><div class="custom-check"><span class="check-mark">✓</span></div>2 Cadbury Dairy Milk (small)</li>
+          <li class="checked" data-price="20"><div class="custom-check"><span class="check-mark">✓</span></div>2 KitKat chocolates</li>
+          <li class="checked" data-price="15"><div class="custom-check"><span class="check-mark">✓</span></div>1 Lay's mini pack</li>
+          <li class="checked" data-price="25"><div class="custom-check"><span class="check-mark">✓</span></div>5–10 candies / toffees</li>
+          <li class="checked" data-price="10"><div class="custom-check"><span class="check-mark">✓</span></div>1 handwritten note</li>
+          <li class="checked" data-price="20"><div class="custom-check"><span class="check-mark">✓</span></div>Decorative shredded paper</li>
+          <li class="checked" data-price="25"><div class="custom-check"><span class="check-mark">✓</span></div>Ribbon & wrapping</li>
+          <li class="checked" data-price="50"><div class="custom-check"><span class="check-mark">✓</span></div>Gift box</li>
+        </ul>
+        <div class="modify-box">
+          <h4>✦ Add-on Options</h4>
+          <ul>
+            <li>Birthday cap</li>
+            <li>Balloons</li>
+            <li>Printed photo</li>
+            <li>Extra chocolate</li>
+            <li>Fresh flowers</li>
+            <li>Fairy lights</li>
+          </ul>
+        </div>
+        <div class="card-footer-row">
+          <div class="price-estimate" id="bday-est">Est: ₹210</div>
+          <button class="btn-order" onclick="orderOnWhatsApp('Birthday Hamper')">Order on WhatsApp 🎁</button>
+        </div>
+      </div>
+
+      <!-- CARD 2: Couple -->
+      <div class="hamper-card card-couple fade-in fade-in-delay-1" data-min="699" data-max="899">
+        <div class="hamper-badge badge-couple">💕 Couple</div>
+        <span class="hamper-emoji">💝</span>
+        <h3 class="hamper-title">Couple Hamper</h3>
+        <p class="hamper-target">For boyfriend / girlfriend, anniversary</p>
+        <div class="hamper-price">
+          <span class="price-old">₹549</span>₹529/-
+          <span class="price-tag-discount">SAVE ₹20</span>
+        </div>
+        <p class="price-note">Price may differ based on changes & add-ons</p>
+        <ul class="items-list" data-card="couple">
+          <li class="checked" data-price="80"><div class="custom-check"><span class="check-mark">✓</span></div>2 Dairy Milk Silk chocolates</li>
+          <li class="checked" data-price="60"><div class="custom-check"><span class="check-mark">✓</span></div>Artificial rose / mini bouquet</li>
+          <li class="checked" data-price="30"><div class="custom-check"><span class="check-mark">✓</span></div>Customized note / card</li>
+          <li class="checked" data-price="80"><div class="custom-check"><span class="check-mark">✓</span></div>2–4 printed photos</li>
+          <li class="checked" data-price="40"><div class="custom-check"><span class="check-mark">✓</span></div>Decorative filler</li>
+          <li class="checked" data-price="90"><div class="custom-check"><span class="check-mark">✓</span></div>Premium gift box</li>
+        </ul>
+        <div class="modify-box">
+          <h4>✦ Add-on Options</h4>
+          <ul>
+            <li>Small teddy bear</li>
+            <li>Fairy lights</li>
+            <li>Heart stickers & decor</li>
+            <li>Real flowers</li>
+            <li>Perfume / body mist</li>
+            <li>Spotify code frame</li>
+            <li>Extra printed photos</li>
+          </ul>
+        </div>
+        <div class="card-footer-row">
+          <div class="price-estimate" id="couple-est">Est: ₹605</div>
+          <button class="btn-order" onclick="orderOnWhatsApp('Couple Hamper')">Order on WhatsApp 💌</button>
+        </div>
+      </div>
+
+      <!-- CARD 3: Student -->
+      <div class="hamper-card card-student fade-in fade-in-delay-2" data-min="179" data-max="249">
+        <div class="hamper-badge badge-student">🎒 Student</div>
+        <span class="hamper-emoji">📦</span>
+        <h3 class="hamper-title">Mini Student Hamper</h3>
+        <p class="hamper-target">For college students, quick gifting</p>
+        <div class="hamper-price">
+          <span class="price-old">₹200</span>₹179/-
+          <span class="price-tag-discount">SAVE ₹21</span>
+        </div>
+        <p class="price-note">Price may differ based on changes & add-ons</p>
+        <ul class="items-list" data-card="student">
+          <li class="checked" data-price="15"><div class="custom-check"><span class="check-mark">✓</span></div>2 Perk chocolates</li>
+          <li class="checked" data-price="15"><div class="custom-check"><span class="check-mark">✓</span></div>2 Munch chocolates</li>
+          <li class="checked" data-price="15"><div class="custom-check"><span class="check-mark">✓</span></div>1 Oreo mini pack</li>
+          <li class="checked" data-price="20"><div class="custom-check"><span class="check-mark">✓</span></div>5 candies / toffees</li>
+          <li class="checked" data-price="10"><div class="custom-check"><span class="check-mark">✓</span></div>Mini note / greeting</li>
+          <li class="checked" data-price="20"><div class="custom-check"><span class="check-mark">✓</span></div>Simple wrapping</li>
+          <li class="checked" data-price="30"><div class="custom-check"><span class="check-mark">✓</span></div>Small box / pouch</li>
+        </ul>
+        <div class="modify-box">
+          <h4>✦ Add-on Options</h4>
+          <ul>
+            <li>Chips packet</li>
+            <li>Cold coffee sachet</li>
+            <li>Extra candies</li>
+            <li>Custom message card</li>
+          </ul>
+        </div>
+        <div class="card-footer-row">
+          <div class="price-estimate" id="student-est">Est: ₹125</div>
+          <button class="btn-order" onclick="orderOnWhatsApp('Mini Student Hamper')">Order on WhatsApp 🛍️</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       PRICING CARDS                   -->
+<!-- ╚═══════════════════════════════════╝ -->
+<section id="pricing">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Plans for Every Budget</h2>
+      <p class="section-sub">All hampers are fully customizable. Pay for what you love.</p>
+    </div>
+    <div class="divider"><span>💛</span></div>
+    <div class="pricing-grid">
+
+      <div class="price-card price-card-mini fade-in">
+        <span class="price-emoji">🎒</span>
+        <div class="price-label">Mini</div>
+        <div class="price-range">₹99 – ₹249</div>
+        <ul class="price-perks">
+          <li>Student & quick gifts</li>
+          <li>Basic chocolates & snacks</li>
+          <li>Simple wrapping</li>
+          <li>Mini greeting note</li>
+        </ul>
+      </div>
+
+      <div class="price-card price-card-std fade-in fade-in-delay-1">
+        <div class="popular-tag">Popular</div>
+        <span class="price-emoji">🎀</span>
+        <div class="price-label">Standard</div>
+        <div class="price-range">₹299 – ₹599</div>
+        <ul class="price-perks">
+          <li>Birthday hampers</li>
+          <li>Premium chocolates & snacks</li>
+          <li>Balloon & cap</li>
+          <li>Handwritten note</li>
+          <li>Aesthetic gift box</li>
+        </ul>
+      </div>
+
+      <div class="price-card price-card-prem fade-in fade-in-delay-2">
+        <span class="price-emoji">💝</span>
+        <div class="price-label">Premium</div>
+        <div class="price-range">₹799 – ₹1499</div>
+        <ul class="price-perks">
+          <li>Couple & anniversary</li>
+          <li>Silk chocolates + teddy</li>
+          <li>Fairy lights + photos</li>
+          <li>Real / artificial flowers</li>
+          <li>Luxury packaging</li>
+          <li>Custom Spotify frame</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       CUSTOMIZE FORM                  -->
+<!-- ╚═══════════════════════════════════╝ -->
+<section id="customize">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="section-label">Personalize</div>
+      <h2 class="section-title">Customize Your Hamper</h2>
+      <p class="section-sub">Fill in the details and we'll craft the perfect hamper for you 🎀</p>
+    </div>
+    <div class="divider"><span>✦</span></div>
+    <div class="form-wrapper fade-in">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Your Name 👤</label>
+          <input type="text" id="f-name" placeholder="e.g. Yash Kumar" />
+        </div>
+        <div class="form-group">
+          <label>Occasion 🎉</label>
+          <input type="text" id="f-occasion" placeholder="e.g. Birthday, Anniversary" />
+        </div>
+        <div class="form-group">
+          <label>Your Budget 💰</label>
+          <select id="f-budget">
+            <option value="">Select budget range</option>
+            <option>₹99 – ₹249 (Mini)</option>
+            <option>₹299 – ₹599 (Standard)</option>
+            <option>₹699 – ₹899 (Premium)</option>
+            <option>₹900+ (Ultra Premium)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hamper Type 🎁</label>
+          <select id="f-type">
+            <option value="">Select hamper type</option>
+            <option>Budget Birthday Hamper</option>
+            <option>Couple Hamper</option>
+            <option>Mini Student Hamper</option>
+            <option>Custom (I'll describe)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Items to Add ➕</label>
+          <input type="text" id="f-add" placeholder="e.g. Fairy lights, extra photos" />
+        </div>
+        <div class="form-group">
+          <label>Items to Remove ➖</label>
+          <input type="text" id="f-remove" placeholder="e.g. No balloons please" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Location 📍</label>
+          <input type="text" id="f-location" placeholder="e.g. Sector 62, Noida" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number 📱</label>
+          <input type="tel" id="f-phone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group full">
+          <label>Message for Gift Card 💌</label>
+          <textarea id="f-message" placeholder="e.g. Happy Birthday! Wishing you all the happiness in the world 🎂"></textarea>
+        </div>
+
+      </div>
+      <button class="btn-submit" onclick="submitCustomOrder()">
+        🎀 Send My Custom Order via WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       HIGHLIGHTS                      -->
+<!-- ╚═══════════════════════════════════╝ -->
+<section id="highlights">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="section-label">Why SurpriseNest</div>
+      <h2 class="section-title">What Makes Us Special</h2>
+      <p class="section-sub">Every hamper is packed with care, love, and aesthetic vibes ✨</p>
+    </div>
+    <div class="divider"><span>💫</span></div>
+    <div class="highlights-grid">
+      <div class="highlight-card fade-in">
+        <span class="hi-icon">💸</span>
+        <div class="hi-title">Budget-Friendly</div>
+        <p class="hi-desc">Beautiful gifts starting from just ₹99. Never compromise on the feeling.</p>
+      </div>
+      <div class="highlight-card fade-in fade-in-delay-1">
+        <span class="hi-icon">⚡</span>
+        <div class="hi-title">Same-Day Delivery</div>
+        <p class="hi-desc">Last-minute? No worries. Local same-day delivery available in your area.</p>
+      </div>
+      <div class="highlight-card fade-in fade-in-delay-2">
+        <span class="hi-icon">📸</span>
+        <div class="hi-title">Photos & Notes</div>
+        <p class="hi-desc">Add custom printed photos and handwritten notes to make it truly personal.</p>
+      </div>
+      <div class="highlight-card fade-in fade-in-delay-3">
+        <span class="hi-icon">🎀</span>
+        <div class="hi-title">Aesthetic Packaging</div>
+        <p class="hi-desc">Ribbons, shredded paper, fairy lights — every hamper is Instagram-worthy.</p>
+      </div>
+      <div class="highlight-card fade-in fade-in-delay-4">
+        <span class="hi-icon">💑</span>
+        <div class="hi-title">For Everyone</div>
+        <p class="hi-desc">Students, couples, BFFs, classmates — we have the perfect hamper for all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       GALLERY                         -->
+<!-- ╚═══════════════════════════════════╝ -->
+<section id="gallery">
+  <div class="max-w">
+    <div class="text-center">
+      <div class="section-label">Inspirations</div>
+      <h2 class="section-title">Our Hamper Gallery</h2>
+      <p class="section-sub">A peek into the magic we create 🌸</p>
+    </div>
+    <div class="divider"><span>🌸</span></div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <div class="gallery-inner gi-1">
+          <span class="gi-emoji">🎂🎀🍫</span>
+          <div class="gi-title">Birthday Magic</div>
+          <div class="gi-sub">Chocolates · Balloons · Cap</div>
+        </div>
+        <div class="gallery-overlay"><span>Order This ✦</span></div>
+      </div>
+      <div class="gallery-item fade-in fade-in-delay-1">
+        <div class="gallery-inner gi-2">
+          <span class="gi-emoji">💝🌹✨</span>
+          <div class="gi-title">Couple's Dream</div>
+          <div class="gi-sub">Teddy · Silk · Fairy Lights</div>
+        </div>
+        <div class="gallery-overlay"><span>Order This ✦</span></div>
+      </div>
+      <div class="gallery-item fade-in fade-in-delay-2">
+        <div class="gallery-inner gi-3">
+          <span class="gi-emoji">🍫🎒📦</span>
+          <div class="gi-title">Student Starter</div>
+          <div class="gi-sub">Perk · Munch · Oreo</div>
+        </div>
+        <div class="gallery-overlay"><span>Order This ✦</span></div>
+      </div>
+      <div class="gallery-item fade-in fade-in-delay-1">
+        <div class="gallery-inner gi-4">
+          <span class="gi-emoji">💐📸🎁</span>
+          <div class="gi-title">Photo Hamper</div>
+          <div class="gi-sub">Printed Photos · Flowers</div>
+        </div>
+        <div class="gallery-overlay"><span>Order This ✦</span></div>
+      </div>
+      <div class="gallery-item fade-in fade-in-delay-2">
+        <div class="gallery-inner gi-5">
+          <span class="gi-emoji">🕯️💌🎵</span>
+          <div class="gi-title">Spotify Hamper</div>
+          <div class="gi-sub">Spotify Frame · Note · Choco</div>
+        </div>
+        <div class="gallery-overlay"><span>Order This ✦</span></div>
+      </div>
+      <div class="gallery-item fade-in fade-in-delay-3">
+        <div class="gallery-inner gi-6">
+          <span class="gi-emoji">🌟🎀💫</span>
+          <div class="gi-title">Ultra Premium</div>
+          <div class="gi-sub">Full Custom · Luxury Box</div>
+        </div>
+        <div class="gallery-overlay"><span>Order This ✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔═══════════════════════════════════╗ -->
+<!--       FOOTER                          -->
+<!-- ╚═══════════════════════════════════╝ -->
+<footer>
+  <a href="#home" class="footer-logo">Surprise<span>Nest</span> 🎀</a>
+  <ul class="footer-links">
+    <li><a href="#hampers">Hampers</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#customize">Customize</a></li>
+    <li><a href="#highlights">Why Us</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <div class="footer-socials">
+    <a href="https://instagram.com" target="_blank" class="social-btn social-ig" title="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="https://wa.me/918766316875" target="_blank" class="social-btn social-wa" title="WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+  <div class="footer-contact">
+    📞 <a href="tel:+918766316875">+91 8766316875</a> &nbsp;|&nbsp;
+    💬 <a href="https://wa.me/918766316875" target="_blank">Chat on WhatsApp</a>
+  </div>
+  <div class="footer-love">Made with love for special moments ❤️</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/918766316875" target="_blank" class="float-wa" title="Chat on WhatsApp">
+  <span class="float-wa-tooltip">Chat with us!</span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Toast -->
+<div class="toast" id="toast">🎀 Order sent! We'll respond shortly.</div>
+
+<script>
+/* ─── NAVBAR SCROLL ─────────────────── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ─── HAMBURGER ─────────────────────── */
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+/* ─── CONFETTI DOTS ─────────────────── */
+const container = document.getElementById('confettiContainer');
+const colors = ['#FFD6E0','#D4B8E0','#FECDA6','#B8E0D2','#F7A8BE','#E8C97A'];
+for (let i = 0; i < 28; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  const size = Math.random() * 10 + 5;
+  const left = Math.random() * 100;
+  const delay = Math.random() * 12;
+  const dur = Math.random() * 8 + 8;
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  Object.assign(dot.style, {
+    width: size + 'px', height: size + 'px',
+    left: left + '%', bottom: '-20px',
+    background: color, opacity: 0.55,
+    animationDuration: dur + 's',
+    animationDelay: delay + 's'
+  });
+  container.appendChild(dot);
+}
+
+/* ─── ITEM CHECKBOXES ───────────────── */
+const priceMap = { bday: [20,20,15,25,10,20,25,50], couple: [80,60,30,80,40,90], student: [15,15,15,20,10,20,30] };
+const baseMap  = { bday: 229, couple: 529, student: 179 };
+
+document.querySelectorAll('.items-list').forEach(list => {
+  const card = list.dataset.card;
+  list.querySelectorAll('li').forEach((li, idx) => {
+    li.addEventListener('click', () => {
+      li.classList.toggle('checked');
+      li.classList.toggle('unchecked', !li.classList.contains('checked'));
+      updateEstimate(card);
+    });
+  });
+  updateEstimate(card);
+});
+
+function updateEstimate(card) {
+  const list = document.querySelector(`.items-list[data-card="${card}"]`);
+  let total = baseMap[card];
+  list.querySelectorAll('li').forEach((li, idx) => {
+    if (li.classList.contains('checked')) {
+      // price already baked into base, but show interactivity
+    } else {
+      const p = parseInt(li.dataset.price) || 0;
+      total -= p;
+    }
+  });
+  total = Math.max(total, 0);
+  const el = document.getElementById(`${card}-est`);
+  if (el) el.textContent = `Est: ₹${total}`;
+}
+
+/* ─── ORDER ON WHATSAPP ─────────────── */
+function orderOnWhatsApp(hamperName) {
+  const msg = `Hi SurpriseNest! 🎀 I'm interested in ordering the *${hamperName}*. Please share availability and customization options.`;
+  window.open(`https://wa.me/918766316875?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+/* ─── GALLERY CLICK ─────────────────── */
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const title = item.querySelector('.gi-title').textContent;
+    const msg = `Hi SurpriseNest! 🎁 I loved the *${title}* hamper from your gallery. Can I order one like that?`;
+    window.open(`https://wa.me/918766316875?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+});
+
+/* ─── CUSTOM ORDER FORM ─────────────── */
+function submitCustomOrder() {
+  const name     = document.getElementById('f-name').value.trim();
+  const occasion = document.getElementById('f-occasion').value.trim();
+  const budget   = document.getElementById('f-budget').value;
+  const type     = document.getElementById('f-type').value;
+  const add      = document.getElementById('f-add').value.trim();
+  const remove   = document.getElementById('f-remove').value.trim();
+  const location = document.getElementById('f-location').value.trim();
+  const phone    = document.getElementById('f-phone').value.trim();
+  const message  = document.getElementById('f-message').value.trim();
+
+  if (!name) { showToast('🌸 Please enter your name!'); return; }
+  if (!occasion) { showToast('🎉 Please enter the occasion!'); return; }
+  if (!budget) { showToast('💰 Please select a budget range!'); return; }
+
+  let text = `🎀 *Custom Hamper Order - SurpriseNest*\n\n`;
+  text += `👤 *Name:* ${name}\n`;
+  text += `🎉 *Occasion:* ${occasion}\n`;
+  text += `💰 *Budget:* ${budget}\n`;
+  if (type) text += `🎁 *Hamper Type:* ${type}\n`;
+  if (add)  text += `➕ *Items to Add:* ${add}\n`;
+  if (remove) text += `➖ *Items to Remove:* ${remove}\n`;
+  if (location) text += `📍 *Delivery:* ${location}\n`;
+  if (phone) text += `📱 *My Number:* ${phone}\n`;
+  if (message) text += `💌 *Gift Card Message:* "${message}"\n`;
+  text += `\nPlease confirm availability and pricing. Thank you! 🌸`;
+
+  window.open(`https://wa.me/918766316875?text=${encodeURIComponent(text)}`, '_blank');
+  showToast('🎀 Redirecting to WhatsApp...');
+}
+
+/* ─── TOAST ─────────────────────────── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ─── SCROLL FADE-IN ────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ─── SMOOTH SCROLL FOR ANCHORS ──────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
